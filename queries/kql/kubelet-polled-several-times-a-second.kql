@@ -1,0 +1,6 @@
+// ARTEX Behavior Detection: Kubelet polled several times a second
+// README: README.md#about-90-000-pod-list-calls-19-14-to-23-38
+
+DeviceProcessEvents
+| where ProcessCommandLine matches regex @"curl -sk -m \d+ https://[^/\s""]+/pods\b"
+| summarize Calls = count() by DeviceName, bin(TimeGenerated, 1s)

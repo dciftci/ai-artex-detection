@@ -1,0 +1,8 @@
+// ARTEX Behavior Detection: Agent step number in file and folder names
+// README: README.md#108-files-from-the-shares-zipped-on-fs01-23-55-41-to-23-55-45
+
+union
+ (DeviceProcessEvents | project TimeGenerated, DeviceName, Text = ProcessCommandLine),
+ (DeviceFileEvents | project TimeGenerated, DeviceName, Text = FolderPath)
+| where Text matches regex @"(?i)(/tmp/|\\temp\\)i\d{3}([/\\]|$)" or Text matches regex @"\bi\d{3}_[A-Za-z0-9]+__"
+| extend Step = extract(@"(?i)\bi(\d{3})", 1, Text)

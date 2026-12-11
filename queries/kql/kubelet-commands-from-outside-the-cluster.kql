@@ -1,0 +1,6 @@
+// ARTEX Behavior Detection: Kubelet commands from outside the cluster
+// README: README.md#kubelet-run-api-used-on-k8s02-19-14-to-23-38
+
+DeviceProcessEvents
+| where ProcessCommandLine matches regex @"curl -g?sk -m ?\d+ .*https://[^/\s""]+/(run|exec)/"
+| project TimeGenerated, DeviceName, AccountName, ProcessCommandLine

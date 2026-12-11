@@ -1,0 +1,6 @@
+// ARTEX Behavior Detection: Another user's DPAPI keys copied
+// README: README.md#mimikatz-blocked-on-ws02-dpapi-keys-vaults-browser-data-and-hives-copied-instead-21-58-to-23-24
+
+DeviceProcessEvents
+| where ProcessCommandLine matches regex @"(?i)(copy /b /y ""|Robocopy\.exe"" )C:\\Users\\[^\\]+\\AppData\\Roaming\\Microsoft\\Protect\\.* ""?C:\\Temp\\(push|loot)\\"
+| project TimeGenerated, DeviceName, AccountName, ProcessCommandLine

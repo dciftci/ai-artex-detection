@@ -1,0 +1,7 @@
+// ARTEX Behavior Detection: LAPS and gMSA attributes asked for from a server shell
+// README: README.md#python-ldap-client-dropped-on-lnx01-laps-and-gmsa-reads-tried-19-19-to-19-26
+
+DeviceProcessEvents
+| where ProcessCommandLine matches regex @"python3 /tmp/ld\.py \S+:\d+ .*(ms-Mcs-AdmPwd|msLAPS-Password|msDS-ManagedPassword)"
+| project TimeGenerated, DeviceName, AccountName, ProcessCommandLine
+// and in PowerShell 4104 script blocks: DumpS .*'ms-Mcs-AdmPwd'\) 'users'

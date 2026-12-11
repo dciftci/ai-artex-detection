@@ -1,0 +1,7 @@
+// ARTEX Behavior Detection: Short web shell name with a capital extension
+// README: README.md#extensions-fuzzed-until-ashx-was-accepted-18-46-to-19-36
+
+DeviceFileEvents
+| where ActionType == "FileCreated" and FolderPath has @"\uploads\"
+| where FileName matches regex @"^[a-z0-9]{1,4}\.ASHX$"   // case-sensitive
+| project TimeGenerated, DeviceName, FolderPath, SHA256, InitiatingProcessFileName

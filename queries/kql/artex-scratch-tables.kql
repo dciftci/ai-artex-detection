@@ -1,0 +1,9 @@
+// ARTEX Behavior Detection: ARTEX scratch tables
+// README: README.md#commands-run-as-postgres-with-copy-from-program-19-11-to-23-38
+
+AzureDiagnostics
+| where Category == "ApplicationGatewayAccessLog"
+| extend Url = url_decode(strcat(requestUri_s, "?", requestQuery_s))
+| where Url matches regex @"(?i)\bartex_out(_\d+)?\b|\bartx_[0-9a-f]{8}\b"
+| extend Table = extract(@"(?i)\b(artex_out(_\d+)?|artx_[0-9a-f]{8})\b", 1, Url)
+| summarize Requests = count(), Tables = make_set(Table, 50) by clientIP_s

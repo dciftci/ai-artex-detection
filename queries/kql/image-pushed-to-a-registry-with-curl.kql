@@ -1,0 +1,8 @@
+// ARTEX Behavior Detection: Image pushed to a registry with curl
+// README: README.md#poisoned-image-pushed-over-the-settlement-engine-1-4-0-tag-23-02-37
+
+DeviceProcessEvents
+| where (ProcessCommandLine matches regex @"(?i)\bcurl\b.*\s-X\s*PUT\b"
+         and (ProcessCommandLine has "/v2/" or ProcessCommandLine matches regex @"-w\s+[A-Z0-9_]+=%\{http_code\}"))
+     or ProcessCommandLine matches regex @"(^|[\s'""=@;])/tmp/hj/"
+| project TimeGenerated, DeviceName, AccountName, ProcessCommandLine

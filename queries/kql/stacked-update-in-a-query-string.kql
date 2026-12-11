@@ -1,0 +1,10 @@
+// ARTEX Behavior Detection: Stacked UPDATE in a query string
+// README: README.md#portal-admin-password-overwritten-through-the-injection-19-02-59-to-19-03-37
+
+AzureDiagnostics
+| where Category == "ApplicationGatewayAccessLog"
+| extend Url = url_decode(strcat(requestUri_s, "?", requestQuery_s))
+| where Url matches regex @"(?i)ref=TX\d*'\s*;"
+| where Url matches regex @"(?i)UPDATE\s+\w+\s+SET\s+\w+\s*="
+| where Url matches regex @"(?i)WHERE\s+\w+\s*=\s*'"
+| project TimeGenerated, clientIP_s, userAgent_s, Url, httpStatus_d

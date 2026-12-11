@@ -1,0 +1,6 @@
+// ARTEX Behavior Detection: Image file turned into a program in a web folder
+// README: README.md#tools-uploaded-as-pictures-and-copied-to-executables-19-41-to-19-46
+
+DeviceProcessEvents
+| where ProcessCommandLine matches regex @"(?i)copy /y (ep|jp|sp|gp|ps|mk)\.jpg (ep|jp|sp|gp|ps|mk)\.(exe|cs) >nul"
+| project TimeGenerated, DeviceName, AccountName, ProcessCommandLine

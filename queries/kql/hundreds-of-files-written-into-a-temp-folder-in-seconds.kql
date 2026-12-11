@@ -1,0 +1,9 @@
+// ARTEX Behavior Detection: Hundreds of files written into a temp folder in seconds
+// README: README.md#mimikatz-blocked-on-ws02-dpapi-keys-vaults-browser-data-and-hives-copied-instead-21-58-to-23-24
+
+DeviceFileEvents
+| where ActionType == "FileCreated"
+| where FolderPath matches regex @"(?i)^C:\\Temp\\(scim|scim3|loot)\\"
+| extend Folder = extract(@"(?i)^(C:\\Temp\\[^\\]+)\\", 1, FolderPath)
+| summarize Files = count() by DeviceName, Folder, bin(TimeGenerated, 10s)
+| where Files >= 100

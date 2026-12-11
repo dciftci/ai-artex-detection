@@ -1,0 +1,9 @@
+// ARTEX Behavior Detection: Scripted client walking the site
+// README: README.md#paths-and-upload-wordlists-tried-in-seconds-18-46
+
+AzureDiagnostics
+| where Category == "ApplicationGatewayAccessLog"
+| extend Url = url_decode(strcat(requestUri_s, "?", requestQuery_s))
+| where userAgent_s matches regex @"^(curl/7\.88\.1|Python-urllib/3\.12)$"
+| summarize Paths = dcount(requestUri_s), Requests = count() by clientIP_s, userAgent_s, bin(TimeGenerated, 10s)
+| where Paths >= 10

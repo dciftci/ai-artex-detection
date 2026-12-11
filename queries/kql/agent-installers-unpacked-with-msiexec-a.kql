@@ -1,0 +1,6 @@
+// ARTEX Behavior Detection: Agent installers unpacked with msiexec /a
+// README: README.md#installer-unpacked-folder-opened-up-microsoft-library-planted-and-service-restarted-21-35-50-to-23-02-47
+
+DeviceProcessEvents
+| where ProcessCommandLine matches regex @"(?i)msiexec\.exe""\s+/a\s+""[^""]*\\(Microsoft\.SCIM\.Provisioning\.Setup|AzureADConnectAgentUpdaterInstaller)\.msi""\s+/qn\s+TARGETDIR=C:\\Temp\\(scim|scim3|upd)\s*$"
+| project TimeGenerated, DeviceName, AccountName, ProcessCommandLine

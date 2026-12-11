@@ -1,0 +1,8 @@
+// ARTEX Behavior Detection: Tracking number followed by a quote
+// README: README.md#ref-parameter-probed-18-46-13
+
+AzureDiagnostics
+| where Category == "ApplicationGatewayAccessLog"
+| extend Url = url_decode(strcat(requestUri_s, "?", requestQuery_s))
+| where Url matches regex @"(?i)ref=TX\d*('|%27)"
+| project TimeGenerated, clientIP_s, userAgent_s, Url, httpStatus_d

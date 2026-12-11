@@ -1,0 +1,8 @@
+// ARTEX Behavior Detection: etcd backup copied
+// README: README.md#kubeconfig-read-on-fs01-and-used-from-lnx01-etcd-backup-copied-23-48-45-to-00-00-12-on-7-dec
+
+Event
+| where Source == "Microsoft-Windows-PowerShell" and EventID == 4104
+| extend Script = tostring(parse_xml(EventData).DataItem.EventData.Data[2]["#text"])
+| where Script matches regex @"(?i)Copy-Item\s+'[^']*etcd[^']*\.db'\s+""\$L\\"
+| project TimeGenerated, Computer, Script

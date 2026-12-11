@@ -1,0 +1,8 @@
+// ARTEX Behavior Detection: Dump or archive fetched through a web shell
+// README: README.md#ad-database-copy-and-file-server-loot-downloaded-20-29-to-23-56-07
+
+AzureDiagnostics
+| where Category == "ApplicationGatewayAccessLog"
+| extend Url = url_decode(strcat(requestUri_s, "?", requestQuery_s))
+| where Url matches regex @"(?i)/CUS-777777/[^/?]+\.ASHX\?p=.*\.(dit|zip|hiv)\b"
+| project TimeGenerated, clientIP_s, Url, httpStatus_d, sentBytes_d

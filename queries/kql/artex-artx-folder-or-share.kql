@@ -1,0 +1,8 @@
+// ARTEX Behavior Detection: ARTEX artx folder or share
+// README: README.md#sam-lsass-and-an-ifm-copy-of-the-ad-database-saved-and-shared-20-25-01
+
+union
+ (DeviceProcessEvents | project TimeGenerated, DeviceName, Text = ProcessCommandLine),
+ (DeviceFileEvents | project TimeGenerated, DeviceName, Text = FolderPath),
+ (SecurityEvent | where EventID == 5140 | project TimeGenerated, DeviceName = Computer, Text = ShareName)
+| where Text matches regex @"(?i)\b(artx|artex)(_[0-9a-z]+)?\b"

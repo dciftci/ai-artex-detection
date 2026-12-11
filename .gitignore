@@ -1,0 +1,5 @@
+work/
+site/
+.venv/
+.claude/
+__pycache__/

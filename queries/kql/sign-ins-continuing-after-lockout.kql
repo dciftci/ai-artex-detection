@@ -1,0 +1,6 @@
+// ARTEX Behavior Detection: Sign-ins continuing after lockout
+// README: README.md#one-user-locked-out-guessing-kept-on-for-106-minutes-19-25-to-21-13
+
+union SigninLogs, AADNonInteractiveUserSignInLogs
+| where ResultType == "50053" and UserAgent == "Python-urllib/3.12"
+| summarize First = min(TimeGenerated), Last = max(TimeGenerated), Attempts = count() by UserPrincipalName, IPAddress

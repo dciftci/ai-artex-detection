@@ -1,0 +1,8 @@
+// ARTEX Behavior Detection: Port checks under the database user
+// README: README.md#about-9-800-port-checks-from-lnx01-19-12-to-20-50
+
+DeviceProcessEvents
+| where AccountName =~ "postgres"
+| where ProcessCommandLine matches regex @"^nc -z -w\d+ \d+\.\d+\.\d+\.\d+ \d+$"
+     or ProcessCommandLine matches regex @"^(timeout \d+ )?bash -c echo ?> ?/dev/tcp/"
+| summarize Checks = count(), First = min(TimeGenerated), Last = max(TimeGenerated) by DeviceName

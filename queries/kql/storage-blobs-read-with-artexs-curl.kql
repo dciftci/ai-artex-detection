@@ -1,0 +1,6 @@
+// ARTEX Behavior Detection: Storage blobs read with ARTEX's curl
+// README: README.md#storage-keys-listed-and-the-nightly-backups-downloaded-19-42-31-to-20-02
+
+StorageBlobLogs
+| where OperationName == "GetBlob" and UserAgentHeader == "curl/7.88.1"
+| project TimeGenerated, AccountName, CallerIpAddress, Uri

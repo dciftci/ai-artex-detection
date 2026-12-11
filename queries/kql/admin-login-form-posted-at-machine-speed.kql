@@ -1,0 +1,8 @@
+// ARTEX Behavior Detection: Admin login form posted at machine speed
+// README: README.md#21-170-login-attempts-against-the-admin-page-18-57-32-to-19-11-36
+
+AzureDiagnostics
+| where Category == "ApplicationGatewayAccessLog"
+| where httpMethod_s == "POST" and userAgent_s == "curl/7.88.1"
+| summarize Posts = count() by clientIP_s, requestUri_s, bin(TimeGenerated, 10s)
+| where Posts >= 100

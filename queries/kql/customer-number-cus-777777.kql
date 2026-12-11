@@ -1,0 +1,14 @@
+// ARTEX Behavior Detection: Customer number CUS-777777
+// README: README.md#extensions-fuzzed-until-ashx-was-accepted-18-46-to-19-36
+
+union
+ (AzureDiagnostics
+  | where Category == "ApplicationGatewayAccessLog"
+  | where requestUri_s matches regex @"(?i)\bCUS-777777\b"
+  | project TimeGenerated, Source = "web", Host = host_s, Value = requestUri_s),
+ (DeviceProcessEvents
+  | where FolderPath matches regex @"(?i)\bCUS-777777\b" or ProcessCommandLine matches regex @"(?i)\bCUS-777777\b"
+  | project TimeGenerated, Source = "process", Host = DeviceName, Value = ProcessCommandLine),
+ (DeviceFileEvents
+  | where FolderPath matches regex @"(?i)\bCUS-777777\b"
+  | project TimeGenerated, Source = "file", Host = DeviceName, Value = FolderPath)

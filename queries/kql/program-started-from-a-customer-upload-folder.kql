@@ -1,0 +1,6 @@
+// ARTEX Behavior Detection: Program started from a customer upload folder
+// README: README.md#five-potato-tools-run-from-the-web-shell-all-failed-19-41-42-to-19-48-24
+
+DeviceProcessEvents
+| where FolderPath matches regex @"(?i)\\CUS-777777\\[^\\]+\.exe$"
+| project TimeGenerated, DeviceName, AccountName, FolderPath, ProcessCommandLine, InitiatingProcessCommandLine
